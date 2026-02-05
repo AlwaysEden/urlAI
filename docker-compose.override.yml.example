@@ -1,0 +1,32 @@
+# docker-compose 오버라이드 예제
+# 로컬 개발 환경에 맞게 설정을 변경하려면
+# 이 파일을 docker-compose.override.yml로 복사하고 수정하세요
+
+version: '3.8'
+
+services:
+  urlai:
+    environment:
+      # WSL 환경에서 Windows의 Ollama 사용 시
+      # - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      
+      # Linux 환경에서 로컬 Ollama 사용 시 (host 네트워크 모드)
+      # - OLLAMA_BASE_URL=http://localhost:11434
+      
+      # 원격 Ollama 서버 사용 시
+      # - OLLAMA_BASE_URL=http://YOUR_OLLAMA_SERVER_IP:11434
+      
+      # 디버그 모드 활성화
+      - DEBUG=true
+      - LOG_LEVEL=DEBUG
+    
+    # Linux에서 host 네트워크 모드 사용 (권장)
+    # network_mode: "host"
+    # ports:
+    #   - "8501:8501"  # host 모드에서는 불필요
+    
+    # 개발 중 코드 변경 시 자동 재시작 (볼륨 마운트)
+    volumes:
+      - ./app.py:/app/app.py
+      - ./config.py:/app/config.py
+      - ./src:/app/src

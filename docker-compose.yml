@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  # urlAI 애플리케이션
+  urlai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: urlai-app
+    ports:
+      - "8501:8501"
+    environment:
+      # 호스트의 Ollama 서버에 연결
+      # Linux/WSL: host.docker.internal 또는 호스트 IP
+      # 필요시 docker-compose.override.yml로 오버라이드 가능
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      - LOG_LEVEL=INFO
+      - DEBUG=false
+    # 호스트 네트워크 모드 사용 시 (Linux에서 권장)
+    # network_mode: "host"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+# 네트워크 설정 (host 모드가 아닌 경우)
+networks:
+  default:
+    name: urlai-network

@@ -1,0 +1,15 @@
+# 핵심 의존성
+# LLM 프레임워크
+langchain>=0.1.0
+langchain-core>=0.1.0
+langchain-community>=0.0.20
+
+# 웹 UI
+streamlit>=1.30.0
+
+# HTML 파싱 및 본문 추출
+selectolax>=0.3.21
+trafilatura>=1.6.0
+
+# HTTP 클라이언트
+requests>=2.31.0

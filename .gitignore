@@ -1,0 +1,71 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Streamlit
+.streamlit/
+
+# Logs
+*.log
+logs/
+
+# Environment variables
+.env
+.env.local
+
+# Cache
+.cache/
+__pycache__/
+
+# Pytest
+.pytest_cache/
+
+# Test outputs
+test_output/
+*.test.log
+
+# Pip 로그 및 임시 파일
+pip-log.txt
+pip-delete-this-directory.txt
+=*
+
+# Docker override (local configuration)
+docker-compose.override.yml
+
+# Git
+.git/

@@ -1,0 +1,55 @@
+# Python 캐시
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# 가상 환경
+env/
+venv/
+.venv/
+ENV/
+env.bak/
+venv.bak/
+
+# 테스트 파일
+test_*.py
+tests/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# IDE 설정
+.vscode/
+.idea/
+.cursor/
+*.swp
+*.swo
+*~
+
+# 문서 (선택적으로 포함 가능)
+*.md
+!README.md
+
+# 선택적 의존성
+requirements-optional.txt
+
+# 로그 및 임시 파일
+*.log
+*.tmp
+.DS_Store
+
+# Docker 관련
+Dockerfile
+.dockerignore
+docker-compose.yml
+
+# 환경 변수 파일 (보안상 제외)
+.env
+.env.local
